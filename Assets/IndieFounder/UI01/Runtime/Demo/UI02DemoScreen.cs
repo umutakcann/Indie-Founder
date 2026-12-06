@@ -53,8 +53,31 @@ namespace IndieFounder.UI01.Demo
                 win.Failed += e => hud.Toasts.Show(e, ToastKind.Error);
                 return win;
             });
-            hud.Navigation.SetAvailability(FounderApp.Company, AppAvailability.Locked, "Lv. 10");
-            hud.Navigation.Get(FounderApp.Inbox).Badge = 1;
+            // UI-03 apps
+            var bank = new DemoBank(w);
+            var talent = new DemoTalentService(w, bank);
+            hud.RegisterApp(FounderApp.Talent, () =>
+            {
+                var win = new IFTalentWindow(talent) { ModalHost = () => hud.ModalLayer };
+                win.Hired += c => hud.Toasts.Show(c.Name + " joined your team", ToastKind.Success);
+                win.Failed += e => hud.Toasts.Show(e, ToastKind.Error);
+                return win;
+            });
+            IFBankWindow bankWin = null;
+            hud.RegisterApp(FounderApp.Bank, () => bankWin = new IFBankWindow(bank));
+            var inbox = new DemoInbox();
+            hud.RegisterApp(FounderApp.Inbox, () => new IFInboxWindow(inbox));
+            hud.BindInboxBadge(inbox);
+            var company = new DemoCompany(w);
+            IFCompanyWindow companyWin = null;
+            hud.RegisterApp(FounderApp.Company, () => companyWin = new IFCompanyWindow(company));
+            hud.RegisterApp(FounderApp.Settings, () => new IFSettingsWindow("Indie Founder UI demo") { ThemeRoot = () => root });
+            // Windows that only display data refresh when they are opened.
+            hud.Navigation.Changed += (prev, cur) =>
+            {
+                if (cur == FounderApp.Bank) bankWin?.Rebuild();
+                if (cur == FounderApp.Company) companyWin?.Rebuild();
+            };
             hud.Dock.RefreshAll();
 
             // Project card CTA → simulated release (demo).
@@ -67,6 +90,8 @@ namespace IndieFounder.UI01.Demo
             release.Continued += () =>
             {
                 w.Cash += 20960; w.Fans += 3420; w.Reputation = 78; w.Changed();
+                bank.Add("Pixel Valley launch sales", "Sales", 20960);
+                company.GamesReleased = 1; company.BestReview = 8.6f; company.LifetimeRevenue += 20960;
                 hud.SetActiveProject(new ActiveProject("Pixel Valley", "Simulation", "PC, Mobile", ProjectPhase.Released, 1, 0));
             };
 

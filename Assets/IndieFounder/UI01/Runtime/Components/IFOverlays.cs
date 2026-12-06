@@ -27,7 +27,7 @@ namespace IndieFounder.UI01
             style.display = DisplayStyle.None;
         }
 
-        public bool IsOpen => resolvedStyle.display != DisplayStyle.None && style.display != DisplayStyle.None;
+        public bool IsOpen => resolvedStyle.display != DisplayStyle.None && style.display.value != DisplayStyle.None;
 
         public void Show(VisualElement host)
         {
@@ -43,7 +43,7 @@ namespace IndieFounder.UI01
 
         public void Hide()
         {
-            if (style.display == DisplayStyle.None) return;
+            if (style.display.value == DisplayStyle.None) return;
             style.display = DisplayStyle.None;
             Dismissed?.Invoke();
         }

@@ -176,6 +176,12 @@ namespace IndieFounder.UI01
             ModalLayer.AddToClassList("if-hud__modals"); ModalLayer.pickingMode = PickingMode.Ignore;
             Add(safe); Add(Toasts); Add(ModalLayer);
             Bind(FounderNavigation.CreateDefault());
+            // Settings lives on the gear, not in the dock. Same single-window rule as dock apps.
+            SettingsButton.Activated += () =>
+            {
+                if (_factories.ContainsKey(FounderApp.Settings)) Navigation.Toggle(FounderApp.Settings);
+                else Toasts.Show("Settings is coming soon");
+            };
         }
 
         public void Bind(FounderNavigation nav)

@@ -2,3 +2,5 @@ DotnetHarness/bin/
 DotnetHarness/obj/
 DotnetHarness/TestResults/
 *.zip
+DotnetHarness/StubCheck/bin/
+DotnetHarness/StubCheck/obj/
