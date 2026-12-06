@@ -1,3 +1,4 @@
 DotnetHarness/bin/
 DotnetHarness/obj/
 DotnetHarness/TestResults/
+*.zip

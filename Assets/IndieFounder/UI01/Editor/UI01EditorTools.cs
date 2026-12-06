@@ -46,6 +46,23 @@ namespace IndieFounder.UI01.Editor
             Debug.Log("[UI01] Gallery scene created: " + GalleryScenePath + " — press Play to preview all components.");
         }
 
+        public const string ScreensScenePath = Root + "/Scenes/UI02_ScreensDemo.unity";
+
+        [MenuItem("Indie Founder 3D/UI-02/Create Screens Demo Scene")]
+        public static void CreateScreensDemoScene()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            var go = new GameObject("UI02 Screens Demo");
+            var doc = go.AddComponent<UIDocument>();
+            doc.panelSettings = GetOrCreatePanelSettings();
+            go.AddComponent<IFSafeArea>();
+            go.AddComponent<IndieFounder.UI01.Demo.UI02DemoScreen>();
+            Directory.CreateDirectory(Path.GetDirectoryName(ScreensScenePath));
+            EditorSceneManager.SaveScene(scene, ScreensScenePath);
+            Debug.Log("[UI02] Demo scene created: " + ScreensScenePath + " — demo data only, the game save is not used.");
+        }
+
         /// <summary>Audit helper for the existing HUD: lists Energy / Mood / Day-counter references in UXML, USS and C#
         /// under Assets/IndieFounder (excluding UI01). Read-only; it changes nothing.</summary>
         [MenuItem("Indie Founder 3D/UI-01/Audit Legacy HUD (Energy, Mood, Day, duplicate Cash)")]

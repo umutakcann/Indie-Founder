@@ -7,7 +7,8 @@ namespace IndieFounder.UI01
     public static class IFTheme
     {
         public const string ResourcePath = "UI01/IFTheme";
-        static StyleSheet _sheet;
+        public const string ScreensPath = "UI01/IFScreens";
+        static StyleSheet _sheet, _screens;
 
         /// <summary>Adds the design-system stylesheet and root class to an element (idempotent).</summary>
         public static void Apply(VisualElement root)
@@ -16,6 +17,8 @@ namespace IndieFounder.UI01
             if (_sheet == null) _sheet = Resources.Load<StyleSheet>(ResourcePath);
             if (_sheet == null) { Debug.LogError("[UI01] IFTheme.uss not found at Resources/" + ResourcePath); return; }
             if (!root.styleSheets.Contains(_sheet)) root.styleSheets.Add(_sheet);
+            if (_screens == null) _screens = Resources.Load<StyleSheet>(ScreensPath);
+            if (_screens != null && !root.styleSheets.Contains(_screens)) root.styleSheets.Add(_screens);
             root.AddToClassList("if-root");
             IFQuality.ApplyTo(root);
         }

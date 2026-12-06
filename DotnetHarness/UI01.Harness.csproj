@@ -10,6 +10,7 @@
   <ItemGroup>
     <Compile Include="../Assets/IndieFounder/UI01/Core/**/*.cs" />
     <Compile Include="../Assets/IndieFounder/UI01/Tests/EditMode/UI01CoreTests.cs" />
+    <Compile Include="../Assets/IndieFounder/UI01/Tests/EditMode/UI02ScreenModelTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />

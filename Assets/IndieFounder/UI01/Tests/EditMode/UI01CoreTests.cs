@@ -110,6 +110,16 @@ namespace IndieFounder.UI01.Tests
         }
 
         [Test]
+        public void ScreensUss_UsesOnlyThemeVariables()
+        {
+            var uss = Regex.Replace(File.ReadAllText(FindRepoFile("Assets/IndieFounder/UI01/Resources/UI01/IFScreens.uss")), @"/\*.*?\*/", "", RegexOptions.Singleline);
+            Assert.That(Regex.IsMatch(uss, @"#[0-9A-Fa-f]{3,8}\b|rgba?\("), Is.False, "no raw colours in screens");
+            var theme = File.ReadAllText(FindRepoFile("Assets/IndieFounder/UI01/Resources/UI01/IFTheme.uss"));
+            foreach (Match m in Regex.Matches(uss, @"var\((--if-[a-z0-9-]+)\)"))
+                Assert.That(theme.Contains(m.Groups[1].Value + ":"), m.Groups[1].Value + " is not defined in IFTheme.uss");
+        }
+
+        [Test]
         public void TypographyAndShape_MatchSpec()
         {
             Assert.That(TypographyTokens.All.Select(t => t.Size), Is.EqualTo(new[] { 48, 36, 28, 22, 20, 18, 24 }));
